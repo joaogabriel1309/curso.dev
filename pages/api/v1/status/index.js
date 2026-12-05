@@ -1,4 +1,5 @@
 import database from "infra/database.js";
+import { InternalServerError } from "infra/errors.js";
 
 async function status(req, res) {
   try {
@@ -27,12 +28,12 @@ async function status(req, res) {
       },
     });
   } catch (error) {
-    const publicErrorObjetc = new InternalServerError({
-      cause: error
-    })
-    console.log('\n Erro dentro do catch do controller')
-    console.log(publicErrorObjetc)
-    res.status(500).json({ error: "Internal server error" })
+    const publicErrorObject = new InternalServerError({
+      cause: error,
+    });
+    console.log("\n Erro dentro do catch do controller");
+    console.log(publicErrorObject);
+    res.status(500).json({ error: "Internal server error" });
   }
 }
 
