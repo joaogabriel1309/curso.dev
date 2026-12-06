@@ -1,5 +1,5 @@
 import database from "infra/database.js";
-import { InternalServerError } from "infra/errors.js";
+import { InternalServerError } from "infra/erros.js";
 
 async function status(req, res) {
   try {
