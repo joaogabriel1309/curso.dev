@@ -3,7 +3,7 @@ import database from "infra/database.js";
 
 jest.mock("infra/database.js", () => ({
   __esModule: true,
-  default: { query: jest.fn() }
+  default: { query: jest.fn() },
 }));
 
 function createMockResponse() {
@@ -15,7 +15,9 @@ function createMockResponse() {
 
 describe("onErrorHandler de /api/v1/status", () => {
   test("deve retornar o erro 500 quando ocorre um erro interno", async () => {
-    database.query.mockRejectedValue(new Error("Erro interno do banco de dados"));
+    database.query.mockRejectedValue(
+      new Error("Erro interno do banco de dados"),
+    );
 
     const req = { method: "GET", url: "/api/v1/status" };
     const res = createMockResponse();
@@ -29,5 +31,5 @@ describe("onErrorHandler de /api/v1/status", () => {
       action: "Entre em contado com o suport",
       status_code: 500,
     });
-  })
-})
+  });
+});

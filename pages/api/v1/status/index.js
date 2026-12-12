@@ -9,7 +9,6 @@ router.get(handleGet);
 export default router.handler(controller.errorHandlers);
 
 async function handleGet(req, res) {
-
   const updatedAt = new Date().toISOString();
 
   const versionResult = await database.query("SHOW server_version");

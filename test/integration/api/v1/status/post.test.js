@@ -8,7 +8,7 @@ describe("POST /api/v1/status", () => {
   describe("Usuário anônimo", () => {
     test("deve retornar o erro 405 quando o método HTTP não é permitido", async () => {
       const res = await fetch("http://localhost:3000/api/v1/status", {
-        method: "POST"
+        method: "POST",
       });
       expect(res.status).toBe(405);
 

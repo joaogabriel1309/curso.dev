@@ -18,6 +18,6 @@ const controller = {
     onNoMatch: onNoMatchHandler,
     onError: onErrorHandler,
   },
-}
+};
 
 export default controller;

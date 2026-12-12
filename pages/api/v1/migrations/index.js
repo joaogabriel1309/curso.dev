@@ -22,7 +22,10 @@ async function handleGet(req, res) {
   try {
     dbClient = await database.getNewClient();
 
-    const pendingMigrations = await migrationRunner({ ...defaultMigrationOptions, dbClient: dbClient });
+    const pendingMigrations = await migrationRunner({
+      ...defaultMigrationOptions,
+      dbClient: dbClient,
+    });
     return res.status(200).json(pendingMigrations);
   } finally {
     await dbClient.end();
